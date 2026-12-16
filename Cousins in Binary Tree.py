@@ -21,29 +21,31 @@ class Solution:
         q = deque([root])
 
         while q:
-            found_x = found_y = False
+            found_x = False
+            found_y = False
 
             for i in range(len(q)):
                 curr = q.popleft()
 
+                if curr.val == x:
+                    found_x = True
+
+                if curr.val == y:
+                    found_y = True
+
+                # checks if they have are sibbings instead of cousins.
                 if curr.left and curr.right:
                     if (curr.left.val == x and curr.right.val == y) or (curr.left.val == y and curr.right.val == x):
                         return False
 
+                # Check for x and y at the current level
                 if curr.left:
                     q.append(curr.left)
-                    if curr.left.val == x:
-                        found_x = True
-                    if curr.left.val == y:
-                        found_y = True
 
                 if curr.right:
                     q.append(curr.right)
-                    if curr.right.val == x:
-                        found_x = True
-                    if curr.right.val == y:
-                        found_y = True
 
+            # If both are found at the same level and not siblings, they are cousins
             if found_x and found_y:
                 return True
 
